@@ -57,8 +57,8 @@ const userApi = createApi({
     }),
 
     updateProviderDetails: builder.mutation({
-      query: (data) => ({
-        url: `/updateme/${data.type}`,
+      query: ({ type, data }) => ({
+        url: `/updateme/${type}`,
         method: "POST",
         body: data,
       }),

@@ -1,6 +1,24 @@
-import React from 'react'
+import React from "react";
+import { useState } from "react";
+import { serviceCategories } from "../Common/services";
 
 function Business() {
+  const [formData, setFormData] = useState({
+    businessName: "",
+    businessCategory: "",
+    serviceArea: "",
+    websiteLink: "",
+    instagram: "",
+    facebook: "",
+    linkedIn: "",
+    logo: "",
+    businessDescription: "",
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(formData);
+  };
   return (
     <section className="bg-white border border-border rounded-3xl p-8">
       <div className="flex items-center gap-4 mb-8">
@@ -25,31 +43,32 @@ function Business() {
 
           <input
             type="text"
-            placeholder="Turtlabs"
+            value={""}
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, businessName: e.target.value })
+            }
           />
         </div>
 
         <div>
-          <label className="block mb-2 font-medium">Business Category</label>
+          <label className="block mb-2 font-medium">serviceCategory</label>
 
-          <select className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary">
-            <option>Web Development</option>
-            <option>Graphic Design</option>
-            <option>Marketing</option>
-            <option>Photography</option>
-            <option>Consulting</option>
+          <select
+            // value={user?.serviceCategory}
+            className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, businessCategory: e.target.value })
+            }
+          >
+            <option value="">Select Category</option>
+            {serviceCategories.map((val, idx) => (
+              <option value={`${val}`} key={idx}>
+                {val}
+              </option>
+            ))}
+            <option value="">Other</option>
           </select>
-        </div>
-
-        <div>
-          <label className="block mb-2 font-medium">Experience</label>
-
-          <input
-            type="text"
-            placeholder="5 Years"
-            className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
-          />
         </div>
 
         <div>
@@ -59,6 +78,9 @@ function Business() {
             type="text"
             placeholder="Delhi NCR"
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, serviceArea: e.target.value })
+            }
           />
         </div>
 
@@ -69,19 +91,11 @@ function Business() {
             type="url"
             placeholder="https://yourwebsite.com"
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, websiteLink: e.target.value })
+            }
           />
         </div>
-
-        <div>
-          <label className="block mb-2 font-medium">Portfolio URL</label>
-
-          <input
-            type="url"
-            placeholder="https://portfolio.com"
-            className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
-          />
-        </div>
-
         <div className="md:col-span-2">
           <label className="block mb-2 font-medium">Business Description</label>
 
@@ -89,6 +103,9 @@ function Business() {
             rows={5}
             placeholder="Tell customers about your business, services, experience and why they should choose you..."
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary resize-none"
+            onChange={(e) =>
+              setFormData({ ...formData, businessDescription: e.target.value })
+            }
           ></textarea>
         </div>
 
@@ -99,6 +116,9 @@ function Business() {
             type="url"
             placeholder="https://facebook.com/yourbusiness"
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, facebook: e.target.value })
+            }
           />
         </div>
 
@@ -109,6 +129,9 @@ function Business() {
             type="url"
             placeholder="https://instagram.com/yourbusiness"
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, instagram: e.target.value })
+            }
           />
         </div>
 
@@ -119,6 +142,9 @@ function Business() {
             type="url"
             placeholder="https://linkedin.com/company/yourbusiness"
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
+            onChange={(e) =>
+              setFormData({ ...formData, linkedIn: e.target.value })
+            }
           />
         </div>
 
@@ -128,12 +154,18 @@ function Business() {
           <input
             type="file"
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg"
+            onChange={(e) =>
+              setFormData({ ...formData, logo: e.target.files?.[0] })
+            }
           />
         </div>
       </div>
 
       <div className="flex gap-4 mt-8">
-        <button className="bg-primary text-white px-8 py-3 rounded-2xl font-medium">
+        <button
+          onClick={(e) => handleSubmit(e)}
+          className="bg-primary text-white px-8 py-3 rounded-2xl font-medium"
+        >
           Update Business
         </button>
 
@@ -145,4 +177,4 @@ function Business() {
   );
 }
 
-export default Business
+export default Business;

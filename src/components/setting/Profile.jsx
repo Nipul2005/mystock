@@ -1,30 +1,43 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useUpdateProviderDetailsMutation } from "../../store/reducers/user";
+import toast from "react-hot-toast";
+import { serviceCategories } from "../Common/services.js";
 
 function Profile() {
   const { user } = useSelector((state) => state.auth);
   const [formData, setFormData] = useState({
-    type: "Profile",
+    avatar: "",
     name: "",
     userName: "",
-    number: "",
+    phone: "",
     gender: "",
     location: "",
     bio: "",
   });
 
   const [updateProviderDetails] = useUpdateProviderDetailsMutation();
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(
-      Object.entries(formData).filter(([_, val]) => val !== ""),
-    );
+    const data = new FormData();
 
-    console.log(data);
-    const res = await updateProviderDetails(data).unwrap();
+    for (const [keys, value] of Object.entries(formData)) {
+      if (value !== "" && value !== null && value !== undefined) {
+        data.append(keys, value);
+      }
+    }
+
+    try {
+      const res = await updateProviderDetails({
+        type: "Profile",
+        data,
+      }).unwrap();
+      toast.success("Profile updated successfully");
+    } catch (err) {
+      toast.error(err?.message);
+    }
   };
+
   return (
     <section className="bg-white border border-border rounded-xl p-8">
       {/* Header */}
@@ -32,17 +45,31 @@ function Profile() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
         <div className="flex items-center gap-5">
           <div className="relative">
-            <div className="w-24 h-24 rounded-3xl bg-primary/10 flex items-center justify-center overflow-hidden">
+            <label
+              htmlFor="avatar"
+              className="w-24 h-24 rounded-3xl bg-primary/10 flex items-center justify-center overflow-hidden"
+            >
               {user.avatar ? (
                 <img
-                  src={user.avatar}
+                  src={user.avatar?.url}
                   alt={user.name}
                   className="w-full h-full object-cover"
                 />
               ) : (
                 <i className="ri-user-3-line text-5xl text-primary"></i>
               )}
-            </div>
+
+              <input
+                type="file"
+                name=""
+                id="avatar"
+                accept="/image"
+                hidden
+                onChange={(e) =>
+                  setFormData({ ...formData, avatar: e.target.files?.[0] })
+                }
+              />
+            </label>
 
             <button className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">
               <i className="ri-camera-line"></i>
@@ -125,7 +152,7 @@ function Profile() {
             defaultValue={user.phone}
             className="w-full px-4 py-3 rounded-2xl border border-border bg-bg outline-none focus:border-primary"
             onChange={(e) =>
-              setFormData({ ...formData, number: e.target.value })
+              setFormData({ ...formData, phone: e.target.value })
             }
           />
         </div>
@@ -146,6 +173,7 @@ function Profile() {
             <option value="Other">Other</option>
           </select>
         </div>
+        
 
         <div>
           <label className="block mb-2 font-medium">Location</label>

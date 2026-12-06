@@ -17,7 +17,15 @@ function ShowProvidersList({ data }) {
     >
       <div className="flex items-center gap-4">
         <div className="w-16 h-16 rounded-2xl bg-primary text-white flex items-center justify-center text-xl font-bold">
-          image
+          {data.avatar ? (
+            <img
+              src={data.avatar?.url}
+              alt={data.name}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <i className="ri-user-3-line text-5xl text-white"></i>
+          )}
         </div>
 
         <div>
@@ -37,7 +45,7 @@ function ShowProvidersList({ data }) {
         <div>
           <p className="text-sm text-text-secondary">Services</p>
 
-          <p className="font-semibold">services</p>
+          <p className="font-semibold">{data.serviceCategory || "Not Disclosed"}</p>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useLoginMutation } from "../../store/reducers/user.js";
@@ -32,6 +32,7 @@ export default function Login() {
     try {
       const res = await login(formData).unwrap();
       toast.success("Welcome to BizSphere");
+
       dispatch(setCredentials(res?.data));
       dispatch(finishLoading());
 
@@ -41,7 +42,7 @@ export default function Login() {
       return;
     }
   };
- 
+
   return (
     <div className="min-h-dvh bg-slate-50 flex">
       {/* LEFT SIDE */}
